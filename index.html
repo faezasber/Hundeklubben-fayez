@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Firebase authentication</title>
+  </head>
+  <body>
+    <section id="logged-out-view">
+      <div class="login-form">
+        <label for="email-input">E-post:</label><br>
+        <input type="email" id="email-input" name="email-input">
+        <br>
+
+        <label for="password-input">Passord:</label><br>
+        <input type="password" name="password-input" id="password-input">
+        <br>
+
+        <button id="sign-in-btn">Logg inn</button> <button id="register-btn">Registrer deg</button>
+
+      </div>
+      <div class="provider-buttons">
+                    <button id="sign-in-with-google-btn" class="provider-btn">
+                        <img src="assets/providers/google.png" class="google-btn-logo">
+                        Sign in with Google
+                    </button>
+                </div>
+
+    </section>
+
+    <section id="logged-in-view">
+        <label for="first-name-inp">Fornavn:</label>
+    <input type="text" id="first-name-inp" name="first-name-inp">
+
+    <label for="last-name-inp">Etternavn:</label>
+    <input type="text" id="last-name-inp" name="last-name-inp">
+
+    <label for="no-of-cats">Antall katter:</label>
+    <input type="number" id="no-of-cats-inp" name="no-of-cats-inp">
+
+    <button  id="add-to-db-btn">Legg til</button>
+      <ul id="user-list"></ul>
+    <button id="sign-out-btn" >Logg ut</button>
+
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
