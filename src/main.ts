@@ -7,7 +7,7 @@ import { initializeApp } from "firebase/app";
 
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, connectAuthEmulator} from "firebase/auth";
 //fire base imports
-import { getFirestore, collection, addDoc ,getDocs,connectFirestoreEmulator } from "firebase/firestore";
+import { getFirestore, collection, addDoc ,getDocs, connectFirestoreEmulator } from "firebase/firestore";
 
 
 
