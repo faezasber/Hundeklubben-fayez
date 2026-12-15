@@ -5,9 +5,9 @@ import { initializeApp } from "firebase/app";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
 
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup} from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, connectAuthEmulator} from "firebase/auth";
 //fire base imports
-import { getFirestore, collection, addDoc ,getDocs } from "firebase/firestore";
+import { getFirestore, collection, addDoc ,getDocs,connectFirestoreEmulator } from "firebase/firestore";
 
 
 
@@ -26,6 +26,11 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
+
+if (import.meta.env.VITE_USE_FIREBASE_EMULATOR === "true") {
+  connectAuthEmulator(auth, "http://localhost:9099");
+  connectFirestoreEmulator(db, "localhost", 8080);
+}
 // UI-DOM elements
 const signInWithGoogleButtonEl = document.getElementById("sign-in-with-google-btn")
 const loggedOutview = document.querySelector<HTMLDivElement>("#logged-out-view")!;
@@ -173,3 +178,5 @@ function authSignOut() {
 //  lastName: "Lovelace",
 //  noOfCats: 2,
 //})
+
+
